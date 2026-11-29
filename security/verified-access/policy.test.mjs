@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {emailDomain,verifiedDecision} from './policy.mjs';
+test('unverified corporate mailbox denied',()=>assert.equal(verifiedDecision('a@example.com',{eligibleDomains:['example.com']}),'denied'));
+test('verified eligible domain approved',()=>assert.equal(verifiedDecision('a@EXAMPLE.COM',{verified:true,eligibleDomains:['example.com']}),'approved'));
+test('unknown domain requires review',()=>assert.equal(verifiedDecision('a@unknown.example',{verified:true}),'pending_review'));
+test('personal provider requires review even if allowlisted',()=>assert.equal(verifiedDecision('a@gmail.com',{verified:true,eligibleDomains:['gmail.com']}),'pending_review'));
+test('configured disposable domain denied',()=>assert.equal(verifiedDecision('a@disposable.example',{verified:true,disposableDomains:['disposable.example']}),'denied'));
+test('lookalike domain not automatically eligible',()=>assert.equal(verifiedDecision('a@example.com.evil.example',{verified:true,eligibleDomains:['example.com']}),'pending_review'));
+test('malformed domains rejected',()=>{for(const email of ['a@@example.com','a@-example.com','a@example..com','a b@example.com','a@example.com.'])assert.equal(emailDomain(email),null)});
