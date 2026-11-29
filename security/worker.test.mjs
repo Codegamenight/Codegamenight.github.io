@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+for(const [path,method,status,expected] of [['/Victor_Olaye_CV.pdf','GET',200,'full_response'],['/Victor_Olaye_Portfolio.pdf','GET',206,'partial_response'],['/Victor_Olaye_CV.pdf','GET',404,'other_response'],['/Victor_Olaye_CV.pdf','GET',304,'not_modified'],['/Victor_Olaye_CV.pdf','HEAD',200,null],['/','GET',200,null]]) test(`${method} ${path} ${status}`,async()=>{const events=[];const resp=new Response(null,{status});const actual=await worker.fetch(new Request('https://example.com'+path,{method}),{ASSETS:{fetch:async()=>resp},DOCUMENT_METRICS:{writeDataPoint:p=>events.push(p)}});assert.equal(actual,resp);assert.equal(events.length,expected?1:0);if(expected)assert.equal(events[0].blobs[1],expected)});
+test('analytics failure does not interrupt download',async()=>{const response=new Response('pdf');assert.equal(await worker.fetch(new Request('https://example.com/Victor_Olaye_CV.pdf'),{ASSETS:{fetch:async()=>response},DOCUMENT_METRICS:{writeDataPoint(){throw Error('offline')}}}),response)});
