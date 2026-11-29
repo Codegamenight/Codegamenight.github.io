@@ -1,0 +1,23 @@
+{
+  "name": "victorolaye-portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/Victor_Olaye_CV.pdf",
+      "/Victor_Olaye_Portfolio.pdf"
+    ]
+  },
+  "analytics_engine_datasets": [
+    {
+      "binding": "DOCUMENT_METRICS",
+      "dataset": "vo_document_requests_production"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "preview_urls": false
+}
