@@ -1,0 +1,9 @@
+# Production release gate — VO-SEC-001
+
+Preparation only. Do not deploy or merge without owner approval.
+
+Target: existing victorolaye-portfolio Worker. Dataset: vo_document_requests_production. Do not transfer domains or copy preview Access policy. Before deployment inventory current Domains, Access, settings, and rollback version. Owner dashboard evidence confirms root custom domain victorolaye.com, workers_dev enabled, wildcard previews disabled. Production example now explicitly matches these settings. WWW routing is not listed on this Worker; preserve separate DNS/redirect settings and test existing behaviour. Do not publish the repository root. Stage only index.html and the two approved PDFs in security/public.
+
+Analytics Engine retention: three months (https://developers.cloudflare.com/analytics/analytics-engine/limits/). Proposed reporting window 30 days, not a deletion control. No external exports or individual attribution. Cloudflare traffic processing is separate. Owner approved aggregate data governance on 29 November 2026. Published DPA and SCCs reviewed (https://www.cloudflare.com/cloudflare-customer-dpa/ and https://www.cloudflare.com/cloudflare-customer-scc/). Account-specific applicability, transfer assessment, account log settings, lawful basis where applicable and authorised account membership remain to be confirmed before activation. Updated HTML notice is limited to document analytics, not certification of whole-site GDPR compliance. Do not correlate events to particular people.
+
+Run node --test worker.test.mjs and a production-config dry run after routing reconciliation. Record current version, verify rollback procedure, obtain explicit owner release approval, then validate root and existing www behaviour, public access, both PDFs, preview isolation and production dataset SQL. No deployment command is authorised by this document.
